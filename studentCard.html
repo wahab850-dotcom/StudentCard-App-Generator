@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Card Generator App</title>
+</head>
+<body>
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Student Card Generator</title>
+
+  <!-- html2canvas CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body{
+      background:#f4f7fb;
+      display:flex;
+      justify-content:center;
+      align-items:flex-start;
+      padding:40px;
+      gap:40px;
+      flex-wrap:wrap;
+    }
+
+    .form-container{
+      background:white;
+      padding:25px;
+      border-radius:12px;
+      box-shadow:0 4px 10px rgba(0,0,0,0.1);
+      width:320px;
+    }
+
+    .form-container h2{
+      margin-bottom:20px;
+      color:#333;
+      text-align:center;
+    }
+
+    .form-group{
+      margin-bottom:15px;
+    }
+
+    label{
+      display:block;
+      margin-bottom:5px;
+      font-weight:bold;
+      color:#444;
+    }
+
+    input{
+      width:100%;
+      padding:10px;
+      border:1px solid #ccc;
+      border-radius:6px;
+      outline:none;
+    }
+
+    input:focus{
+      border-color:#007bff;
+    }
+
+    button{
+      width:100%;
+      padding:12px;
+      border:none;
+      border-radius:6px;
+      background:#007bff;
+      color:white;
+      font-size:16px;
+      cursor:pointer;
+      margin-top:10px;
+      transition:0.3s;
+    }
+
+    button:hover{
+      background:#0056b3;
+    }
+
+    .card-container{
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:15px;
+    }
+
+    .student-card{
+      width:320px;
+      background:white;
+      border-radius:15px;
+      overflow:hidden;
+      box-shadow:0 4px 15px rgba(0,0,0,0.15);
+      display:none;
+    }
+
+    .card-header{
+      background:#007bff;
+      color:white;
+      text-align:center;
+      padding:20px;
+    }
+
+    .avatar{
+      width:90px;
+      height:90px;
+      border-radius:50%;
+      background:white;
+      margin:0 auto 10px;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      font-size:40px;
+      color:#007bff;
+      font-weight:bold;
+    }
+
+    .card-body{
+      padding:20px;
+    }
+
+    .info{
+      margin-bottom:12px;
+      font-size:18px;
+      color:#333;
+    }
+
+    .info span{
+      font-weight:bold;
+      color:#007bff;
+    }
+
+    .download-btn{
+      display:none;
+      width:320px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Form -->
+  <div class="form-container">
+    <h2>Student Card Generator</h2>
+
+    <div class="form-group">
+      <label>Student Name</label>
+      <input type="text" id="name" placeholder="Enter name">
+    </div>
+
+    <div class="form-group">
+      <label>Age</label>
+      <input type="number" id="age" placeholder="Enter age">
+    </div>
+
+    <div class="form-group">
+      <label>Class</label>
+      <input type="text" id="studentClass" placeholder="Enter class">
+    </div>
+
+    <button onclick="generateCard()">Generate Card</button>
+  </div>
+
+  <!-- Card -->
+  <div class="card-container">
+    <div class="student-card" id="studentCard">
+      <div class="card-header">
+        <div class="avatar" id="avatar">S</div>
+        <h2 id="cardName">Student Name</h2>
+      </div>
+
+      <div class="card-body">
+        <div class="info"><span>Age:</span> <span id="cardAge"></span></div>
+        <div class="info"><span>Class:</span> <span id="cardClass"></span></div>
+      </div>
+    </div>
+
+    <button class="download-btn" id="downloadBtn" onclick="downloadCard()">
+      Download Card
+    </button>
+  </div>
+
+  <script>
+    function generateCard() {
+      // Get values
+      const name = document.getElementById("name").value;
+      const age = document.getElementById("age").value;
+      const studentClass = document.getElementById("studentClass").value;
+
+      // Validation
+      if(name === "" || age === "" || studentClass === "") {
+        alert("Please fill all fields");
+        return;
+      }
+
+      // Update card dynamically using DOM
+      document.getElementById("cardName").innerText = name;
+      document.getElementById("cardAge").innerText = age;
+      document.getElementById("cardClass").innerText = studentClass;
+
+      // Avatar first letter
+      document.getElementById("avatar").innerText = name.charAt(0).toUpperCase();
+
+      // Show card
+      document.getElementById("studentCard").style.display = "block";
+      document.getElementById("downloadBtn").style.display = "block";
+    }
+
+    // Download card as image
+    function downloadCard() {
+      const card = document.getElementById("studentCard");
+
+      html2canvas(card).then(canvas => {
+        const link = document.createElement("a");
+        link.download = "student-card.png";
+        link.href = canvas.toDataURL();
+        link.click();
+      });
+    }
+  </script>
+
+</body>
+</html>
+</body>
+</html>
